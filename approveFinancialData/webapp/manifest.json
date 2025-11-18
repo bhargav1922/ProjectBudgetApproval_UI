@@ -1,0 +1,450 @@
+{
+	"_version": "1.12.0",
+	"sap.app": {
+		"id": "com.budget.approveFinancialData",
+		"type": "application",
+		"i18n": "i18n/i18n.properties",
+		"applicationVersion": {
+			"version": "1.0.0"
+		},
+		"title": "{{appTitle}}",
+		"description": "{{appDescription}}",
+		"resources": "resources.json",
+		"ach": "ach",
+		"sourceTemplate": {
+			"id": "html5moduletemplates.basicSAPUI5ApplicationProjectModule",
+			"version": "1.40.12"
+		}
+	},
+	"sap.cloud": {
+        "public": true,
+        "service": "importfinancialdata"
+    },
+	"sap.ui": {
+		"technology": "UI5",
+		"icons": {
+			"icon": "",
+			"favIcon": "",
+			"phone": "",
+			"phone@2": "",
+			"tablet": "",
+			"tablet@2": ""
+		},
+		"deviceTypes": {
+			"desktop": true,
+			"tablet": true,
+			"phone": true
+		}
+	},
+
+	"sap.ui5": {
+		"flexEnabled": false,
+		"rootView": {
+			"viewName": "com.budget.approveFinancialData.view.App",
+			"type": "XML",
+			"async": true,
+			"id": "App"
+		},
+		"dependencies": {
+			"minUI5Version": "1.60.1",
+			"libs": {
+				"sap.ui.core": {},
+				"sap.m": {},
+				"sap.ui.layout": {}
+			}
+		},
+		"contentDensities": {
+			"compact": true,
+			"cozy": true
+		},
+		"models": {
+			"i18n": {
+				"type": "sap.ui.model.resource.ResourceModel",
+				"settings": {
+					"bundleName": "com.budget.approveFinancialData.i18n.i18n"
+				}
+			}
+		},
+		"resources": {
+			"css": [{
+				"uri": "css/style.css"
+			}]
+		},
+		"routing": {
+			"config": {
+				"routerClass": "sap.m.routing.Router",
+				"viewType": "XML",
+				"async": true,
+				"viewPath": "com.budget.approveFinancialData.view",
+				"controlAggregation": "pages",
+				"controlId": "app",
+				"clearControlAggregation": false
+			},
+			"routes": [{
+				"name": "RouteApp",
+				"pattern": "RouteApp",
+				"target": ["TargetApp"]
+			}],
+			"targets": {
+				"TargetApp": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearControlAggregation": false,
+					"viewId": "App",
+					"viewName": "App"
+				}
+			}
+		}
+	},
+	"sap.bpa.task": {
+        "_version": "1.0.0",
+        "outcomes": [
+            {
+                "id": "submit",
+                "label": "Send"
+            }
+        ],
+        "inputs": {
+            "$schema": "http://json-schema.org/draft-07/schema",
+            "title": "input",
+            "type": "object",
+            "required": [
+                "d","metadata","CurrentApproverGroup"
+            ],
+            "properties": {
+                "d": {
+                    "type": "array",
+                    "title": "Financial Data",
+                    "description": "Financial Data for Approval",
+					"items": {
+						"$ref": "#/definitions/Items"
+					  }
+                },
+				"RejectedCollection": {
+					"type": "array",
+                    "title": "Rejected Collection",
+                    "description": "Rejected Collection for Approval",
+					"items": {
+						"$ref": "#/definitions/ItemsRejct"
+					  }
+					},
+				"metadata": {
+					"type": "object",
+					"required": ["category","year","project"],
+					"properties": {
+					  "category": {
+						"title": "category",
+						"description": "",
+						"type": "string"
+					  },
+					  "year": {
+						"title": "year",
+						"description": "",
+						"type": "string"
+					  },
+					  "project": {
+						"title": "project",
+						"description": "",
+						"type": "string"
+					  },
+					  "TotalAmount": {
+						"title": "TotalAmount",
+						"description": "",
+						"type": "number"
+					  },
+					  "GlobalCurrency": {
+						"title": "GlobalCurrency",
+						"description": "",
+						"type": "string"
+					  }
+					}
+				  },
+				"CurrentApproverGroup": {
+                    "type": "string",
+                    "title": "CurrentApproverGroup",
+                    "description": "CurrentApproverGroup"
+                }
+            },
+			"definitions": {
+				"Items": {
+				  "type": "object",
+				  "required": [],
+				  "properties": {
+					"PlanningCategory": {
+					  "title": "PlanningCategory",
+					  "description": "",
+					  "type": "string"
+					},
+					"LedgerFiscalYear": {
+						"title": "LedgerFiscalYear",
+						"description": "",
+						"type": "string"
+					  },
+					  "FiscalPeriod": {
+						"title": "FiscalPeriod",
+						"description": "",
+						"type": "string"
+					  },
+					  "Project": {
+						"title": "Project",
+						"description": "",
+						"type": "string"
+					  },
+					  "WBSElement": {
+						"title": "WBSElement",
+						"description": "",
+						"type": "string"
+					  },
+					  "GLAccount": {
+						"title": "GLAccount",
+						"description": "",
+						"type": "string"
+					  },
+					  "AmountInGlobalCurrency": {
+						"title": "AmountInGlobalCurrency",
+						"description": "",
+						"type": "string"
+					  },
+					  "GlobalCurrency": {
+						"title": "GlobalCurrency",
+						"description": "",
+						"type": "string"
+					  },
+					  "ItemStatus": {
+						"title": "ItemStatus",
+						"description": "",
+						"type": "string"
+					  },
+					  "CompanyCode": {
+						"title": "CompanyCode",
+						"description": "",
+						"type": "string"
+					  },
+					  "CostCenter": {
+						"title": "CostCenter",
+						"description": "",
+						"type": "string"
+					  }
+				  }
+				},
+				"ItemsRejct": {
+				  "type": "object",
+				  "required": [],
+				  "properties": {
+					"PlanningCategory": {
+					  "title": "PlanningCategory",
+					  "description": "",
+					  "type": "string"
+					},
+					"LedgerFiscalYear": {
+						"title": "LedgerFiscalYear",
+						"description": "",
+						"type": "string"
+					  },
+					  "FiscalPeriod": {
+						"title": "FiscalPeriod",
+						"description": "",
+						"type": "string"
+					  },
+					  "Project": {
+						"title": "Project",
+						"description": "",
+						"type": "string"
+					  },
+					  "WBSElement": {
+						"title": "WBSElement",
+						"description": "",
+						"type": "string"
+					  },
+					  "AmountInGlobalCurrency": {
+						"title": "AmountInGlobalCurrency",
+						"description": "",
+						"type": "string"
+					  },
+					  "GlobalCurrency": {
+						"title": "GlobalCurrency",
+						"description": "",
+						"type": "string"
+					  },
+					  "ItemComments": {
+						"title": "ItemComments",
+						"description": "",
+						"type": "string"
+					  },
+					  "RejectedBy": {
+						"title": "RejectedBy",
+						"description": "",
+						"type": "string"
+					  },
+					  "CompanyCode": {
+						"title": "CompanyCode",
+						"description": "",
+						"type": "string"
+					  },
+					  "CostCenter": {
+						"title": "CostCenter",
+						"description": "",
+						"type": "string"
+					  }
+				  }
+				}
+			}
+        },
+        "outputs": {
+            "$schema": "http://json-schema.org/draft-07/schema",
+            "title": "output",
+            "type": "object",
+            "required": [
+                
+            ],
+            "properties": {
+                "d": {
+                    "type": "array",
+                    "title": "Financial Data",
+                    "description": "Financial Data for Approval",
+					"items": {
+						"$ref": "#/definitions/Items"
+					  }
+                },
+				"RejectedCollection": {
+					"type": "array",
+                    "title": "Rejected Collection",
+                    "description": "Rejected Collection for Approval",
+					"items": {
+						"$ref": "#/definitions/ItemsRejct"
+					  }
+					},
+				"ApproverComment": {
+                    "type": "string",
+                    "title": "Approver Comment",
+                    "description": "Approver Comment"
+                },
+				"approved": {
+                    "type": "string",
+                    "title": "approved",
+                    "description": "approved"
+                }
+            },
+			"definitions": {
+				"Items": {
+				  "type": "object",
+				  "required": [],
+				  "properties": {
+					"PlanningCategory": {
+					  "title": "PlanningCategory",
+					  "description": "",
+					  "type": "string"
+					},
+					"LedgerFiscalYear": {
+						"title": "LedgerFiscalYear",
+						"description": "",
+						"type": "string"
+					  },
+					  "FiscalPeriod": {
+						"title": "FiscalPeriod",
+						"description": "",
+						"type": "string"
+					  },
+					  "Project": {
+						"title": "Project",
+						"description": "",
+						"type": "string"
+					  },
+					  "WBSElement": {
+						"title": "WBSElement",
+						"description": "",
+						"type": "string"
+					  },
+					  "GLAccount": {
+						"title": "GLAccount",
+						"description": "",
+						"type": "string"
+					  },
+					  "AmountInGlobalCurrency": {
+						"title": "AmountInGlobalCurrency",
+						"description": "",
+						"type": "string"
+					  },
+					  "GlobalCurrency": {
+						"title": "GlobalCurrency",
+						"description": "",
+						"type": "string"
+					  },
+					  "CompanyCode": {
+						"title": "CompanyCode",
+						"description": "",
+						"type": "string"
+					  },
+					  "CostCenter": {
+						"title": "CostCenter",
+						"description": "",
+						"type": "string"
+					  }
+				  }
+				},
+				"ItemsRejct": {
+				  "type": "object",
+				  "required": [],
+				  "properties": {
+					"PlanningCategory": {
+					  "title": "PlanningCategory",
+					  "description": "",
+					  "type": "string"
+					},
+					"LedgerFiscalYear": {
+						"title": "LedgerFiscalYear",
+						"description": "",
+						"type": "string"
+					  },
+					  "FiscalPeriod": {
+						"title": "FiscalPeriod",
+						"description": "",
+						"type": "string"
+					  },
+					  "Project": {
+						"title": "Project",
+						"description": "",
+						"type": "string"
+					  },
+					  "WBSElement": {
+						"title": "WBSElement",
+						"description": "",
+						"type": "string"
+					  },
+					  "AmountInGlobalCurrency": {
+						"title": "AmountInGlobalCurrency",
+						"description": "",
+						"type": "string"
+					  },
+					  "GlobalCurrency": {
+						"title": "GlobalCurrency",
+						"description": "",
+						"type": "string"
+					  },
+					  "ItemComments": {
+						"title": "ItemComments",
+						"description": "",
+						"type": "string"
+					  },
+					  "RejectedBy": {
+						"title": "RejectedBy",
+						"description": "",
+						"type": "string"
+					  },
+					  "CompanyCode": {
+						"title": "CompanyCode",
+						"description": "",
+						"type": "string"
+					  },
+					  "CostCenter": {
+						"title": "CostCenter",
+						"description": "",
+						"type": "string"
+					  }
+				  }
+				}
+			}
+        },
+        "category": "standard"
+    }
+}
